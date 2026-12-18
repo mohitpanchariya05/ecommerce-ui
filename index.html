@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KartBazaar — Fashion for India | UI/UX Concept by Mohit Panchariya</title>
+<meta name="description" content="KartBazaar is a fictional fashion e-commerce concept designed for India. A UI/UX portfolio project by Mohit Panchariya — not a real store.">
+<style>
+:root{
+  --coral:#FF5A3C; --coral-dark:#E04424; --amber:#FFB020; --amber-soft:#FFF3D6;
+  --charcoal:#1E1B18; --ink:#2B2521; --muted:#7A6F66; --line:#EFE6DC;
+  --cream:#FFF9F2; --paper:#FFFFFF; --sand:#F7EDE1; --green:#178A50;
+  --radius:18px; --shadow:0 18px 40px rgba(60,32,12,.14);
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:1rem}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+/* Announcement + header */
+.announce{background:var(--charcoal);color:#FFE9D6;text-align:center;font-size:.8rem;padding:9px 14px;letter-spacing:.02em}
+.announce b{color:var(--amber)}
+header{position:sticky;top:0;z-index:40;background:rgba(255,249,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;gap:14px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.35rem;letter-spacing:-.03em;color:var(--charcoal)}
+.logo-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--coral),var(--amber));display:grid;place-items:center;color:#fff;font-family:var(--serif);font-size:1.25rem;box-shadow:0 8px 18px rgba(255,90,60,.35)}
+.logo span{color:var(--coral)}
+.concept-badge{font-size:.65rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--amber-soft);color:#8A5A00;border:1px solid #F3D48A;padding:4px 8px;border-radius:999px;white-space:nowrap}
+nav.main{display:none;gap:22px;margin-left:18px;font-weight:600;font-size:.95rem;color:#554A42}
+nav.main a:hover{color:var(--coral)}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.icon-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:1px solid var(--line);font-size:1.05rem;position:relative}
+.icon-btn:hover{border-color:var(--coral)}
+.cart-count{position:absolute;top:-4px;right:-4px;background:var(--coral);color:#fff;font-size:.68rem;font-weight:800;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+@media(min-width:820px){nav.main{display:flex}}
+
+/* Hero — editorial fashion */
+.hero{overflow:hidden;background:radial-gradient(700px 420px at 90% -10%,#FFD9A8 0,transparent 60%),radial-gradient(600px 400px at -10% 110%,#FFC9B8 0,transparent 55%),var(--cream)}
+.hero-in{display:grid;gap:30px;padding:42px 0 48px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--coral-dark)}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--coral)}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.5rem,8vw,4.6rem);line-height:1.02;letter-spacing:-.02em;color:var(--charcoal);margin:14px 0}
+h1 em{font-style:italic;color:var(--coral)}
+h1 .hl{background:linear-gradient(transparent 62%,#FFD98A 62%)}
+.hero p.lead{color:#5C5148;font-size:1.06rem;max-width:34rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;border-radius:999px;padding:14px 24px;font-size:.97rem;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--charcoal);color:#FFF3E4;box-shadow:0 12px 24px rgba(30,27,24,.25)}
+.btn-primary:hover{background:var(--coral-dark)}
+.btn-coral{background:linear-gradient(135deg,var(--coral),#FF7A3C);color:#fff;box-shadow:0 12px 24px rgba(255,90,60,.35)}
+.btn-coral:hover{filter:brightness(1.05)}
+.btn-ghost{background:var(--paper);border:1.5px solid var(--charcoal);color:var(--charcoal)}
+.btn-ghost:hover{border-color:var(--coral);color:var(--coral-dark)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.hero-stats{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
+.hero-stats div b{font-family:var(--serif);font-size:1.45rem;display:block;color:var(--charcoal)}
+.hero-stats div span{font-size:.8rem;color:var(--muted)}
+.hero-visual{position:relative;min-height:340px}
+.look-card{position:absolute;border-radius:24px;box-shadow:var(--shadow);overflow:hidden;color:#fff}
+.look-card .tag{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.94);color:var(--charcoal);border-radius:12px;padding:8px 12px;font-size:.82rem;font-weight:700}
+.look-card .tag span{display:block;color:var(--coral-dark);font-weight:900}
+.look-main{inset:0 12% 8% 0;background:linear-gradient(160deg,#FF8A5C,#FF5A3C 45%,#B92E4A);display:grid;place-items:center}
+.look-side{right:0;top:6%;width:42%;height:52%;background:linear-gradient(160deg,#FFC94D,#FF8A2A);display:grid;place-items:center}
+.look-chip{left:6%;bottom:0;background:var(--charcoal);color:#FFE9D6;border-radius:16px;padding:14px 16px;position:absolute;box-shadow:var(--shadow);font-size:.88rem}
+.look-chip b{color:var(--amber);font-size:1.05rem}
+@media(min-width:900px){.hero-in{grid-template-columns:1.05fr .95fr;align-items:center;padding:64px 0 72px}.hero-visual{min-height:480px}}
+
+/* Trust strip */
+.trust{background:var(--charcoal);color:#F3E7D8}
+.trust-in{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:20px 0;font-size:.88rem}
+.trust b{color:#fff;display:block}
+@media(min-width:820px){.trust-in{grid-template-columns:repeat(4,1fr)}}
+
+/* Shop toolbar */
+section.shop{padding:44px 0 20px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,5vw,2.6rem);color:var(--charcoal);letter-spacing:-.01em}
+h2 em{font-style:italic;color:var(--coral)}
+.section-head p{color:var(--muted);max-width:30rem}
+.toolbar{display:flex;flex-direction:column;gap:12px;margin-bottom:8px}
+.pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;padding:10px 18px;border-radius:999px;border:1.5px solid #E4D5C3;background:var(--paper);font-weight:700;font-size:.92rem;color:#554A42}
+.pill:hover{border-color:var(--coral)}
+.pill.active{background:var(--charcoal);color:#FFE9D6;border-color:var(--charcoal)}
+.toolbar-row{display:flex;gap:10px;flex-wrap:wrap}
+.search-box{flex:1 1 200px;display:flex;align-items:center;gap:8px;background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:0 16px}
+.search-box input{border:none;outline:none;background:none;padding:12px 0;width:100%}
+.sort-box{display:flex;align-items:center;gap:8px;background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:0 8px 0 16px;font-size:.9rem;font-weight:600;color:var(--muted)}
+.sort-box select{border:none;outline:none;background:none;font-weight:700;color:var(--charcoal);padding:12px 4px;cursor:pointer}
+.result-count{color:var(--muted);font-size:.9rem;margin:8px 2px 16px}
+
+/* Product grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,1fr);gap:20px}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card-visual{position:relative;aspect-ratio:4/4.4;display:grid;place-items:center;cursor:pointer}
+.card-visual svg{width:56%;height:auto;filter:drop-shadow(0 14px 16px rgba(0,0,0,.18))}
+.badge{position:absolute;top:12px;left:12px;background:var(--charcoal);color:var(--amber);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
+.badge.sale{background:var(--coral);color:#fff}
+.wish{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;font-size:1rem;color:#B9A894;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.wish.on{color:var(--coral)}
+.card-body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:5px;flex:1}
+.card-cat{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--coral-dark)}
+.card-name{font-weight:800;color:var(--charcoal);line-height:1.3;cursor:pointer}
+.card-name:hover{color:var(--coral-dark)}
+.card-meta{font-size:.84rem;color:var(--muted)}
+.card-meta .stars{color:var(--amber);letter-spacing:.05em}
+.price-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:2px}
+.price{font-size:1.12rem;font-weight:900;color:var(--charcoal)}
+.mrp{color:#B3A08D;text-decoration:line-through;font-size:.9rem}
+.off{color:var(--green);font-weight:800;font-size:.86rem}
+.dots{display:flex;gap:5px;margin:4px 0 2px}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #E2D4C2}
+.card .add-btn{margin-top:auto;padding-top:10px}
+.add-btn button{width:100%;padding:12px;border-radius:12px;background:var(--sand);font-weight:800;color:var(--charcoal);transition:background .15s,color .15s}
+.add-btn button:hover{background:var(--coral);color:#fff}
+.empty{grid-column:1/-1;text-align:center;padding:56px 20px;background:var(--paper);border:1.5px dashed #E4D5C3;border-radius:var(--radius);color:var(--muted)}
+.empty b{font-family:var(--serif);font-size:1.4rem;color:var(--charcoal);display:block;margin-bottom:6px}
+
+/* Editorial banner */
+.editorial{margin:48px 0;background:linear-gradient(120deg,var(--charcoal) 55%,#5A2415);border-radius:28px;color:#FFF3E4;padding:36px 26px;position:relative;overflow:hidden}
+.editorial::after{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#FFB02066,transparent 70%)}
+.editorial h2{color:#FFF3E4;max-width:22ch}
+.editorial p{color:#E8D9C6;max-width:34rem;margin:12px 0 22px;position:relative;z-index:1}
+.editorial .btn{position:relative;z-index:1}
+@media(min-width:820px){.editorial{padding:52px 48px}}
+
+/* Footer */
+footer{background:var(--charcoal);color:#CBBBA6;margin-top:56px}
+.footer-in{display:grid;gap:28px;padding:44px 0 30px}
+footer h3{color:#fff;font-family:var(--serif);font-weight:500;font-size:1.3rem;margin-bottom:10px}
+footer li{list-style:none;margin:7px 0;font-size:.93rem}
+footer a:hover{color:var(--amber)}
+.footer-note{border-top:1px solid #3A332C;padding:18px 0 26px;font-size:.85rem}
+@media(min-width:820px){.footer-in{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+
+/* Drawer (cart) + overlay */
+.overlay{position:fixed;inset:0;background:rgba(30,20,12,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+.overlay.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,94vw);background:var(--cream);z-index:70;transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.25,1);display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(0,0,0,.25)}
+.drawer.show{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-family:var(--serif);font-weight:500;font-size:1.45rem;color:var(--charcoal)}
+.close-btn{width:38px;height:38px;border-radius:50%;background:var(--paper);border:1px solid var(--line);font-size:1rem;display:grid;place-items:center}
+.ship-progress{padding:16px 20px 4px}
+.ship-progress p{font-size:.9rem;margin-bottom:8px}
+.ship-progress b{color:var(--coral-dark)}
+.progress-track{height:10px;border-radius:999px;background:#F0E2D0;overflow:hidden}
+.progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--amber),var(--coral));transition:width .45s cubic-bezier(.2,.8,.25,1)}
+.drawer-body{flex:1;overflow-y:auto;padding:16px 20px}
+.cart-item{display:flex;gap:13px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px}
+.cart-thumb{width:70px;height:84px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto}
+.cart-thumb svg{width:62%}
+.cart-info{flex:1;min-width:0}
+.cart-info b{color:var(--charcoal);display:block;line-height:1.3}
+.cart-info small{color:var(--muted)}
+.qty-row{display:flex;align-items:center;gap:10px;margin-top:9px}
+.qty-ctrl{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--cream)}
+.qty-ctrl button{width:30px;height:30px;font-weight:900;font-size:1rem}
+.qty-ctrl span{min-width:26px;text-align:center;font-weight:800}
+.remove-btn{color:#B3543E;font-size:.85rem;font-weight:700;text-decoration:underline}
+.cart-line-price{font-weight:900;color:var(--charcoal);white-space:nowrap}
+.drawer-foot{border-top:1px solid var(--line);padding:18px 20px 22px;background:var(--paper)}
+.totals div{display:flex;justify-content:space-between;margin:6px 0;font-size:.95rem;color:#554A42}
+.totals .grand{font-size:1.12rem;font-weight:900;color:var(--charcoal);border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.totals .free{color:var(--green);font-weight:800}
+.drawer-foot .btn{width:100%;margin-top:14px}
+.drawer-foot small{display:block;text-align:center;color:var(--muted);margin-top:10px}
+.cart-empty{text-align:center;padding:48px 10px;color:var(--muted)}
+.cart-empty .big{font-size:2.6rem;margin-bottom:10px}
+.cart-empty b{font-family:var(--serif);font-size:1.3rem;color:var(--charcoal);display:block;margin-bottom:6px}
+
+/* Modal (product + checkout) */
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center}
+.modal.show{display:flex}
+.modal-back{position:absolute;inset:0;background:rgba(30,20,12,.58);backdrop-filter:blur(3px)}
+.modal-card{position:relative;background:var(--cream);width:100%;max-height:94dvh;overflow-y:auto;border-radius:26px 26px 0 0;animation:rise .3s cubic-bezier(.2,.8,.25,1)}
+@keyframes rise{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media(min-width:760px){.modal{align-items:center;padding:24px}.modal-card{max-width:880px;border-radius:26px}.modal-card.narrow{max-width:620px}}
+.modal-close{position:absolute;top:14px;right:14px;z-index:3}
+.pd{display:grid}
+.pd-visual{min-height:300px;display:grid;place-items:center;position:relative}
+.pd-visual svg{width:min(52%,240px);filter:drop-shadow(0 20px 22px rgba(0,0,0,.2))}
+.pd-body{padding:24px 22px 28px}
+@media(min-width:760px){.pd{grid-template-columns:1fr 1fr}.pd-visual{min-height:540px}}
+.pd-body h3{font-family:var(--serif);font-weight:500;font-size:1.9rem;line-height:1.15;color:var(--charcoal);margin:6px 0 8px}
+.pd-desc{color:#5C5148;margin:12px 0}
+.field-label{font-weight:800;color:var(--charcoal);margin:18px 0 9px;display:flex;justify-content:space-between;align-items:center}
+.field-label small{color:var(--coral-dark);font-weight:700}
+.size-row{display:flex;gap:9px;flex-wrap:wrap}
+.size-btn{min-width:52px;padding:12px 14px;border-radius:12px;border:1.5px solid #E4D5C3;background:var(--paper);font-weight:800}
+.size-btn:hover{border-color:var(--coral)}
+.size-btn.active{background:var(--charcoal);color:var(--amber);border-color:var(--charcoal)}
+.size-btn:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.pd-actions{display:flex;gap:10px;margin-top:24px}
+.pd-actions .btn{flex:1}
+.pd-perks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;font-size:.87rem;color:#554A42}
+.pd-perks div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.pd-perks b{color:var(--charcoal);display:block}
+.error-text{color:#C0392B;font-size:.88rem;font-weight:700;margin-top:8px;display:none}
+.error-text.show{display:block}
+
+/* Checkout */
+.checkout-body{padding:26px 22px 30px}
+.checkout-body h3{font-family:var(--serif);font-weight:500;font-size:1.8rem;color:var(--charcoal)}
+.steps{display:flex;align-items:center;gap:0;margin:20px 0 24px}
+.step{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;color:var(--muted)}
+.step .num{width:30px;height:30px;border-radius:50%;background:#F0E2D0;display:grid;place-items:center;font-weight:900;flex:0 0 auto}
+.step.active{color:var(--charcoal)}
+.step.active .num{background:var(--coral);color:#fff}
+.step.done{color:var(--green)}
+.step.done .num{background:var(--green);color:#fff}
+.step-line{flex:1;height:2px;background:#EADBC8;margin:0 10px;border-radius:2px;min-width:16px}
+.step-line.done{background:var(--green)}
+.form-grid{display:grid;gap:14px}
+@media(min-width:600px){.form-grid.two{grid-template-columns:1fr 1fr}}
+.field label{font-size:.86rem;font-weight:800;color:var(--charcoal);display:block;margin-bottom:6px}
+.field input,.field textarea{width:100%;padding:13px 15px;border:1.5px solid #E4D5C3;border-radius:13px;background:var(--paper);outline:none}
+.field input:focus,.field textarea:focus{border-color:var(--coral)}
+.field input.invalid{border-color:#C0392B;background:#FFF5F3}
+.pay-option{display:flex;gap:13px;align-items:flex-start;background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;cursor:pointer;width:100%;text-align:left}
+.pay-option.active{border-color:var(--coral);background:#FFF6EE;box-shadow:0 0 0 3px #FFE3D6}
+.pay-option .radio{width:21px;height:21px;border-radius:50%;border:2px solid #D8C6AE;flex:0 0 auto;margin-top:2px;display:grid;place-items:center}
+.pay-option.active .radio{border-color:var(--coral)}
+.pay-option.active .radio::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--coral)}
+.pay-option b{color:var(--charcoal);display:block}
+.pay-option small{color:var(--muted)}
+.summary-box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0}
+.checkout-actions{display:flex;gap:10px;margin-top:22px}
+.checkout-actions .btn{flex:1}
+.success{text-align:center;padding:14px 4px 6px}
+.success-ring{width:92px;height:92px;margin:0 auto 18px;border-radius:50%;background:linear-gradient(135deg,#E7F6EE,#CDEEDB);display:grid;place-items:center;font-size:2.5rem;color:var(--green);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.success h4{font-family:var(--serif);font-weight:500;font-size:1.9rem;color:var(--charcoal)}
+.success p{color:#5C5148;margin:10px auto;max-width:26rem}
+.order-chip{display:inline-block;background:var(--amber-soft);border:1px dashed #E3B64E;color:#7A5200;font-weight:800;border-radius:999px;padding:8px 16px;margin:8px 0 4px}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--charcoal);color:#FFF3E4;font-weight:700;padding:14px 22px;border-radius:999px;z-index:100;box-shadow:var(--shadow);opacity:0;transition:all .35s cubic-bezier(.2,.8,.25,1);max-width:92vw;text-align:center;font-size:.93rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.toast b{color:var(--amber)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="announce">✦ Festive Edit is live — <b>FREE shipping over ₹999</b> · Easy 15-day returns · COD available across India</div>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#" aria-label="KartBazaar home"><span class="logo-mark">K</span>Kart<span>Bazaar</span></a>
+    <span class="concept-badge" title="Fictional brand created for a UI/UX portfolio">Concept Project</span>
+    <nav class="main" aria-label="Categories">
+      <a href="#shop" data-nav-cat="Women">Women</a>
+      <a href="#shop" data-nav-cat="Men">Men</a>
+      <a href="#shop" data-nav-cat="Footwear">Footwear</a>
+      <a href="#shop" data-nav-cat="Accessories">Accessories</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="wishBtn" aria-label="Wishlist">♡<span class="cart-count" id="wishCount" hidden>0</span></button>
+      <button class="icon-btn" id="cartBtn" aria-label="Open shopping bag">🛍<span class="cart-count" id="cartCount" hidden>0</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="eyebrow">New Season · Festive Edit ’26</span>
+        <h1>Desi heart.<br><em>Global</em> <span class="hl">style.</span></h1>
+        <p class="lead">Kurtis that twirl, sneakers that sprint, juttis that steal the shaadi — KartBazaar brings India’s everyday fashion together, priced honestly in rupees and delivered to your pin code.</p>
+        <div class="hero-cta">
+          <a class="btn btn-coral" href="#shop">Shop the edit ↓</a>
+          <button class="btn btn-ghost" data-nav-cat="Women">Explore Women</button>
+        </div>
+        <div class="hero-stats">
+          <div><b>4.8★</b><span>concept rating</span></div>
+          <div><b>19,000+</b><span>pin codes served*</span></div>
+          <div><b>15-day</b><span>easy returns</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="look-card look-main">
+          <svg width="46%" viewBox="0 0 120 160" fill="none"><path d="M45 18 L30 42 L42 52 L38 140 Q60 150 82 140 L78 52 L90 42 L75 18 Q60 28 45 18Z" fill="#FFF3E4"/><path d="M38 96 Q60 106 82 96 L82 140 Q60 150 38 140Z" fill="#FFB020"/><circle cx="60" cy="66" r="7" fill="#FF5A3C"/></svg>
+          <div class="tag">Banarasi Kurti Set<span>₹1,499 · 40% off</span></div>
+        </div>
+        <div class="look-card look-side">
+          <svg width="62%" viewBox="0 0 140 80" fill="none"><path d="M12 58 Q12 44 30 40 L58 28 Q70 14 84 22 L104 38 Q128 44 128 56 L128 62 L12 62Z" fill="#1E1B18"/><rect x="10" y="62" width="120" height="9" rx="4" fill="#FFF3E4"/><path d="M58 34 L78 26 M66 40 L86 32" stroke="#FFB020" stroke-width="5" stroke-linecap="round"/></svg>
+          <div class="tag">Street Sneakers<span>₹1,999</span></div>
+        </div>
+        <div class="look-chip">🚚 <b>Free shipping</b><br>on orders over ₹999</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="wrap trust-in">
+      <div><b>🚚 Fast delivery</b>2–5 days, metro to Tier-3</div>
+      <div><b>💸 COD available</b>Pay at your doorstep</div>
+      <div><b>↩️ 15-day returns</b>No-questions pickup</div>
+      <div><b>🔒 Secure payments</b>UPI · Cards · NetBanking</div>
+    </div>
+  </div>
+
+  <!-- SHOP -->
+  <section class="shop" id="shop">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">The Collection</span>
+          <h2>Shop the <em>edit</em></h2>
+        </div>
+        <p>Filter by category, sort by price, tap any piece for sizes — then try the full bag-to-checkout flow. It all works, right in your browser.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="pills" id="categoryPills" role="tablist" aria-label="Filter by category"></div>
+        <div class="toolbar-row">
+          <label class="search-box">🔍<input type="search" id="searchInput" placeholder="Search kurti, sneakers, tote…" aria-label="Search products"></label>
+          <label class="sort-box">Sort
+            <select id="sortSelect" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low → High</option>
+              <option value="price-desc">Price: High → Low</option>
+              <option value="rating">Top Rated</option>
+              <option value="discount">Biggest Discount</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+      <div class="grid" id="productGrid"></div>
+
+      <div class="editorial">
+        <span class="eyebrow" style="color:var(--amber)">KartBazaar Stories</span>
+        <h2>“Fashion that feels like home, priced like it should be.”</h2>
+        <p>Our concept brief: an Indian shopper on a mid-range Android, comparing prices in rupees, paying by UPI or COD, and checking the return policy before the size chart. Every screen here is designed for that person first.</p>
+        <a class="btn btn-coral" href="#shop" data-nav-cat="Accessories">Shop accessories under ₹999</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <div>
+      <h3>KartBazaar</h3>
+      <p style="font-size:.93rem;max-width:22rem">A fictional fashion e-commerce brand for India, created as a UI/UX design concept. No real products are sold here.</p>
+    </div>
+    <div><h3 style="font-size:1.05rem;font-family:var(--sans);font-weight:800">Shop</h3>
+      <ul><li><a href="#shop" data-nav-cat="Women">Women</a></li><li><a href="#shop" data-nav-cat="Men">Men</a></li><li><a href="#shop" data-nav-cat="Footwear">Footwear</a></li><li><a href="#shop" data-nav-cat="Accessories">Accessories</a></li></ul>
+    </div>
+    <div><h3 style="font-size:1.05rem;font-family:var(--sans);font-weight:800">Help</h3>
+      <ul><li>Track order (concept)</li><li>Returns &amp; refunds</li><li>Size guide</li><li>Shipping info</li></ul>
+    </div>
+    <div><h3 style="font-size:1.05rem;font-family:var(--sans);font-weight:800">About this project</h3>
+      <ul><li>UI/UX portfolio concept</li><li>Designed &amp; built by</li><li><b style="color:#fff">Mohit Panchariya</b></li><li>Single-file HTML/CSS/JS</li></ul>
+    </div>
+  </div>
+  <div class="wrap footer-note">© 2026 KartBazaar — <b>concept work only</b>. KartBazaar is a fictional company invented for this portfolio piece; it is not a real store, client, or employer. *Pin-code and rating figures are illustrative design copy. Prices shown in ₹ (INR).</div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true">
+  <div class="drawer-head">
+    <h3>Your Bag <span id="drawerCount" style="color:var(--coral);font-size:1rem"></span></h3>
+    <button class="close-btn" id="closeCart" aria-label="Close bag">✕</button>
+  </div>
+  <div class="ship-progress" id="shipProgress"></div>
+  <div class="drawer-body" id="cartItems"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<!-- PRODUCT MODAL -->
+<div class="modal" id="productModal" role="dialog" aria-modal="true" aria-label="Product details">
+  <div class="modal-back" data-close-product></div>
+  <div class="modal-card">
+    <button class="close-btn modal-close" data-close-product aria-label="Close product details">✕</button>
+    <div id="productDetail"></div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Checkout">
+  <div class="modal-back" data-close-checkout></div>
+  <div class="modal-card narrow">
+    <button class="close-btn modal-close" data-close-checkout aria-label="Close checkout">✕</button>
+    <div class="checkout-body" id="checkoutBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ============ Data (fictional catalogue) ============ */
+var FREE_SHIPPING_AT = 999;
+var SHIPPING_FEE = 79;
+
+var ICONS = {
+  dress:'<svg viewBox="0 0 120 160" fill="none" aria-hidden="true"><path d="M45 18 L30 42 L42 52 L38 140 Q60 150 82 140 L78 52 L90 42 L75 18 Q60 28 45 18Z" fill="#FFF6EC"/><path d="M38 96 Q60 106 82 96 L82 140 Q60 150 38 140Z" fill="rgba(30,27,24,.22)"/><circle cx="60" cy="66" r="7" fill="rgba(30,27,24,.35)"/></svg>',
+  shirt:'<svg viewBox="0 0 140 130" fill="none" aria-hidden="true"><path d="M48 22 L18 40 L30 66 L42 58 L42 112 L98 112 L98 58 L110 66 L122 40 L92 22 Q70 38 48 22Z" fill="#FFF6EC"/><path d="M70 38 L70 112" stroke="rgba(30,27,24,.25)" stroke-width="4"/><circle cx="70" cy="56" r="3.5" fill="rgba(30,27,24,.4)"/><circle cx="70" cy="74" r="3.5" fill="rgba(30,27,24,.4)"/><circle cx="70" cy="92" r="3.5" fill="rgba(30,27,24,.4)"/></svg>',
+  shoe:'<svg viewBox="0 0 150 90" fill="none" aria-hidden="true"><path d="M14 64 Q14 48 34 44 L62 30 Q76 14 92 24 L112 42 Q136 48 136 60 L136 66 L14 66Z" fill="#FFF6EC"/><rect x="12" y="66" width="126" height="10" rx="5" fill="rgba(30,27,24,.55)"/><path d="M62 38 L84 28 M70 46 L92 36" stroke="rgba(30,27,24,.35)" stroke-width="5" stroke-linecap="round"/></svg>',
+  bag:'<svg viewBox="0 0 130 140" fill="none" aria-hidden="true"><path d="M45 48 Q45 18 65 18 Q85 18 85 48" stroke="#FFF6EC" stroke-width="9" fill="none"/><path d="M24 48 L106 48 L98 126 Q65 134 32 126Z" fill="#FFF6EC"/><path d="M24 78 L103 78 L100 102 L27 102Z" fill="rgba(30,27,24,.2)"/></svg>',
+  glasses:'<svg viewBox="0 0 160 80" fill="none" aria-hidden="true"><path d="M8 26 L44 20 Q52 20 54 30 L58 52 Q60 66 44 66 L28 66 Q12 66 10 48Z" fill="rgba(30,27,24,.75)"/><path d="M152 26 L116 20 Q108 20 106 30 L102 52 Q100 66 116 66 L132 66 Q148 66 150 48Z" fill="rgba(30,27,24,.75)"/><path d="M56 32 Q80 20 104 32" stroke="#FFF6EC" stroke-width="7" fill="none"/></svg>',
+  jacket:'<svg viewBox="0 0 140 140" fill="none" aria-hidden="true"><path d="M50 18 L22 34 L32 104 L44 100 L44 124 L96 124 L96 100 L108 104 L118 34 L90 18 L70 44Z" fill="#FFF6EC"/><path d="M70 44 L70 124" stroke="rgba(30,27,24,.3)" stroke-width="5"/><path d="M44 84 L62 84 M78 84 L96 84" stroke="rgba(30,27,24,.3)" stroke-width="5" stroke-linecap="round"/></svg>'
+};
+
+var PRODUCTS = [
+  {id:1, name:"Banarasi Silk Kurti Set", cat:"Women", price:1499, mrp:2499, rating:4.8, reviews:2314, badge:"Bestseller", icon:"dress", grad:"linear-gradient(155deg,#FF8A5C,#E04424 60%,#B92E4A)", colors:["#E04424","#FFB020","#7A2E5A"], sizes:["S","M","L","XL","XXL"], soldOut:["XXL"], desc:"A festive kurti set with Banarasi-inspired zari work, straight pants and a soft dupatta. Breathable silk-blend that drapes beautifully — made for poojas, office celebrations and everything in between."},
+  {id:2, name:"Indigo Handloom Co-ord Set", cat:"Women", price:1299, mrp:1999, rating:4.6, reviews:987, badge:"New", icon:"dress", grad:"linear-gradient(155deg,#5B7FB8,#2E4A7A 65%,#1E2F52)", colors:["#2E4A7A","#E8DCC8"], sizes:["XS","S","M","L","XL"], soldOut:[], desc:"Handloom cotton co-ord in deep indigo with block-print detailing. Pre-washed for zero shrinkage and a lived-in softness from day one."},
+  {id:3, name:"Marigold Wrap Midi Dress", cat:"Women", price:999, mrp:1799, rating:4.7, reviews:1543, badge:"44% off", icon:"dress", grad:"linear-gradient(155deg,#FFC94D,#FF8A2A 60%,#E05A1F)", colors:["#FF8A2A","#C0392B","#2E7D5B"], sizes:["XS","S","M","L","XL"], soldOut:["XS"], desc:"A sunshine wrap dress with flutter sleeves and pockets (yes, real ones). Rayon crepe that moves with you — brunch to beach in one outfit."},
+  {id:4, name:"Linen Resort Shirt — Sand", cat:"Men", price:899, mrp:1499, rating:4.5, reviews:1762, badge:"Bestseller", icon:"shirt", grad:"linear-gradient(155deg,#E8C99A,#C99B5F 60%,#9A6B35)", colors:["#E8C99A","#FFFFFF","#7A8B6F"], sizes:["S","M","L","XL","XXL"], soldOut:[], desc:"European flax linen, cut relaxed for Indian summers. Coconut-shell buttons and a camp collar that works open over a tee or buttoned for dinner."},
+  {id:5, name:"Charcoal Denim Trucker Jacket", cat:"Men", price:1899, mrp:2999, rating:4.8, reviews:864, badge:"Premium", icon:"jacket", grad:"linear-gradient(155deg,#5A524C,#2B2521 65%,#14110F)", colors:["#2B2521","#3E5A78"], sizes:["M","L","XL","XXL"], soldOut:["M"], desc:"12oz stretch denim trucker in washed charcoal. Metal shank buttons, four pockets, and a fit that layers over hoodies without the bulk."},
+  {id:6, name:"Block-Print Nehru Jacket", cat:"Men", price:1599, mrp:2599, rating:4.6, reviews:642, badge:"Festive", icon:"jacket", grad:"linear-gradient(155deg,#B94A6B,#7A2E4A 60%,#4A1E33)", colors:["#7A2E4A","#1E4A4A","#E8DCC8"], sizes:["S","M","L","XL"], soldOut:[], desc:"Jaipur block-print Nehru jacket over a matte cotton base. Throw it over a plain kurta and you are instantly shaadi-ready."},
+  {id:7, name:"Street Runner Sneakers", cat:"Footwear", price:1999, mrp:3499, rating:4.7, reviews:3208, badge:"Trending", icon:"shoe", grad:"linear-gradient(155deg,#FF7A5C,#FF5A3C 55%,#C93A1E)", colors:["#FF5A3C","#FFFFFF","#1E1B18"], sizes:["UK 6","UK 7","UK 8","UK 9","UK 10","UK 11"], soldOut:["UK 11"], desc:"Featherlight knit upper with a cushioned EVA sole built for 15,000-step days. Grippy outsole for monsoon pavements, reflective trim for night runs."},
+  {id:8, name:"Embroidered Mojari Juttis", cat:"Footwear", price:749, mrp:1299, rating:4.5, reviews:1190, badge:"Handcrafted", icon:"shoe", grad:"linear-gradient(155deg,#D9A441,#A86E1F 60%,#7A4E12)", colors:["#A86E1F","#B92E4A"], sizes:["UK 4","UK 5","UK 6","UK 7","UK 8"], soldOut:[], desc:"Hand-embroidered juttis from artisan clusters, with double-cushioned insoles so they feel as good as they look — no break-in blisters."},
+  {id:9, name:"Everyday Canvas Slip-Ons", cat:"Footwear", price:699, mrp:1199, rating:4.4, reviews:2056, badge:"Under ₹999", icon:"shoe", grad:"linear-gradient(155deg,#7FB069,#4A7A3E 60%,#2E5226)", colors:["#4A7A3E","#E8DCC8","#2B2521"], sizes:["UK 6","UK 7","UK 8","UK 9","UK 10"], soldOut:[], desc:"The grab-and-go pair: breathable canvas, memory-foam footbed and a sole that survives daily metro commutes."},
+  {id:10, name:"Jute & Canvas Market Tote", cat:"Accessories", price:549, mrp:999, rating:4.6, reviews:733, badge:"Eco pick", icon:"bag", grad:"linear-gradient(155deg,#E0B87A,#B98A4A 60%,#8A6230)", colors:["#B98A4A","#FF5A3C"], sizes:["One Size"], soldOut:[], desc:"A roomy 18L tote in jute-canvas with an inside zip pocket and reinforced handles. Fits a laptop, a tiffin, and the sabzi on the way home."},
+  {id:11, name:"Retro Round Sunglasses", cat:"Accessories", price:649, mrp:1499, rating:4.5, reviews:1487, badge:"UV400", icon:"glasses", grad:"linear-gradient(155deg,#FFB86B,#FF7A3C 60%,#D94F1E)", colors:["#1E1B18","#7A4E12"], sizes:["One Size"], soldOut:[], desc:"Polarised UV400 lenses in a featherlight acetate frame. Includes a hard case and microfibre cloth — glare-free drives, guaranteed."},
+  {id:12, name:"Banarasi Brocade Clutch", cat:"Accessories", price:899, mrp:1699, rating:4.8, reviews:521, badge:"Festive", icon:"bag", grad:"linear-gradient(155deg,#C94F7C,#93355C 60%,#5E2139)", colors:["#93355C","#D9A441","#1E4A4A"], sizes:["One Size"], soldOut:[], desc:"Brocade clutch with a detachable gold chain and magnetic closure. Sized for phone, cards and lipstick — the shaadi-season essential."}
+];
+var CATEGORIES = ["All","Women","Men","Footwear","Accessories"];
+
+/* ============ State ============ */
+var state = {
+  category:"All", sort:"featured", query:"",
+  cart:[],            /* {id, size, qty} */
+  wishlist:{},        /* id -> true */
+  detail:null,        /* {product, size, qty} */
+  checkoutStep:1, payMethod:"upi", address:{}
+};
+
+/* ============ Helpers ============ */
+function $(id){ return document.getElementById(id); }
+function inr(n){ return "₹" + n.toLocaleString("en-IN"); }
+function byId(id){ for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].id===id) return PRODUCTS[i]; } return null; }
+function discount(p){ return Math.round((1 - p.price/p.mrp)*100); }
+function stars(r){ var full = Math.round(r), s=""; for(var i=0;i<5;i++){ s += i<full ? "★" : "☆"; } return s; }
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.innerHTML = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+/* ============ Product grid: filter + search + sort ============ */
+function renderPills(){
+  $("categoryPills").innerHTML = CATEGORIES.map(function(c){
+    var count = c==="All" ? PRODUCTS.length : PRODUCTS.filter(function(p){return p.cat===c;}).length;
+    return '<button class="pill'+(state.category===c?" active":"")+'" data-cat="'+c+'" role="tab" aria-selected="'+(state.category===c)+'">'+c+' <span style="opacity:.55;font-weight:600">'+count+'</span></button>';
+  }).join("");
+}
+function visibleProducts(){
+  var list = PRODUCTS.filter(function(p){
+    var inCat = state.category==="All" || p.cat===state.category;
+    var q = state.query.trim().toLowerCase();
+    var inQuery = !q || (p.name+" "+p.cat+" "+p.desc).toLowerCase().indexOf(q) !== -1;
+    return inCat && inQuery;
+  });
+  if(state.sort==="price-asc")  list.sort(function(a,b){return a.price-b.price;});
+  if(state.sort==="price-desc") list.sort(function(a,b){return b.price-a.price;});
+  if(state.sort==="rating")     list.sort(function(a,b){return b.rating-a.rating || b.reviews-a.reviews;});
+  if(state.sort==="discount")   list.sort(function(a,b){return discount(b)-discount(a);});
+  return list;
+}
+function renderGrid(){
+  renderPills();
+  var list = visibleProducts();
+  $("resultCount").textContent = list.length
+    ? "Showing " + list.length + " of " + PRODUCTS.length + " styles" + (state.category!=="All" ? " in " + state.category : "") + (state.query ? ' for “'+state.query+'”' : "")
+    : "";
+  if(!list.length){
+    $("productGrid").innerHTML = '<div class="empty"><b>Nothing matched that search</b>Try “kurti”, “sneakers” or clear the filters.<br><br><button class="btn btn-ghost" id="clearFilters">Clear filters</button></div>';
+    $("clearFilters").addEventListener("click", function(){
+      state.category="All"; state.query=""; state.sort="featured";
+      $("searchInput").value=""; $("sortSelect").value="featured"; renderGrid();
+    });
+    return;
+  }
+  $("productGrid").innerHTML = list.map(function(p){
+    var wished = !!state.wishlist[p.id];
+    return '<article class="card">'
+      + '<div class="card-visual" data-open="'+p.id+'" style="background:'+p.grad+'" role="button" tabindex="0" aria-label="View '+esc(p.name)+'">'
+      +   '<span class="badge'+(discount(p)>=40?" sale":"")+'">'+esc(p.badge)+'</span>'
+      +   ICONS[p.icon]
+      +   '<button class="wish'+(wished?" on":"")+'" data-wish="'+p.id+'" aria-label="'+(wished?"Remove from":"Add to")+' wishlist: '+esc(p.name)+'">'+(wished?"♥":"♡")+'</button>'
+      + '</div>'
+      + '<div class="card-body">'
+      +   '<span class="card-cat">'+p.cat+'</span>'
+      +   '<span class="card-name" data-open="'+p.id+'">'+esc(p.name)+'</span>'
+      +   '<span class="card-meta"><span class="stars">'+stars(p.rating)+'</span> '+p.rating+' ('+p.reviews.toLocaleString("en-IN")+')</span>'
+      +   '<span class="price-row"><span class="price">'+inr(p.price)+'</span><span class="mrp">'+inr(p.mrp)+'</span><span class="off">'+discount(p)+'% off</span></span>'
+      +   '<span class="dots">'+p.colors.map(function(c){return '<span class="dot" style="background:'+c+'"></span>';}).join("")+'</span>'
+      +   '<span class="add-btn"><button data-quick-add="'+p.id+'">Add to Bag +</button></span>'
+      + '</div></article>';
+  }).join("");
+}
+
+/* ============ Product detail modal ============ */
+function openProduct(id){
+  var p = byId(id); if(!p) return;
+  var firstSize = p.sizes.filter(function(s){ return p.soldOut.indexOf(s)===-1; })[0] || null;
+  state.detail = { product:p, size:(p.sizes.length===1 ? p.sizes[0] : null), qty:1, firstSize:firstSize };
+  renderDetail();
+  $("productModal").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+function closeProduct(){
+  $("productModal").classList.remove("show");
+  document.body.style.overflow = "";
+  state.detail = null;
+}
+function renderDetail(){
+  var d = state.detail, p = d.product;
+  var sizeBtns = p.sizes.map(function(s){
+    var out = p.soldOut.indexOf(s) !== -1;
+    return '<button class="size-btn'+(d.size===s?" active":"")+'" data-size="'+esc(s)+'" '+(out?"disabled":"")+' aria-pressed="'+(d.size===s)+'">'+esc(s)+(out?" · sold out":"")+'</button>';
+  }).join("");
+  $("productDetail").innerHTML =
+    '<div class="pd">'
+    + '<div class="pd-visual" style="background:'+p.grad+'"><span class="badge'+(discount(p)>=40?" sale":"")+'">'+esc(p.badge)+'</span>'+ICONS[p.icon]+'</div>'
+    + '<div class="pd-body">'
+    +   '<span class="card-cat">'+p.cat+' · KartBazaar Concept</span>'
+    +   '<h3>'+esc(p.name)+'</h3>'
+    +   '<span class="card-meta"><span class="stars">'+stars(p.rating)+'</span> '+p.rating+' · '+p.reviews.toLocaleString("en-IN")+' ratings</span>'
+    +   '<div class="price-row" style="margin-top:10px"><span class="price" style="font-size:1.7rem">'+inr(p.price)+'</span><span class="mrp">'+inr(p.mrp)+'</span><span class="off">'+discount(p)+'% off</span></div>'
+    +   '<small style="color:var(--muted)">Inclusive of all taxes · EMI from '+inr(Math.round(p.price/6))+'/mo</small>'
+    +   '<p class="pd-desc">'+esc(p.desc)+'</p>'
+    +   '<div class="field-label"><span>Select size</span><small>Size guide →</small></div>'
+    +   '<div class="size-row">'+sizeBtns+'</div>'
+    +   '<p class="error-text" id="sizeError">Please pick a size first — we want the fit to be perfect.</p>'
+    +   '<div class="field-label"><span>Quantity</span></div>'
+    +   '<span class="qty-ctrl"><button data-detail-qty="-1" aria-label="Decrease quantity">−</button><span>'+d.qty+'</span><button data-detail-qty="1" aria-label="Increase quantity">+</button></span>'
+    +   '<div class="pd-actions">'
+    +     '<button class="btn btn-ghost" id="detailWish">'+(state.wishlist[p.id]?"♥ Wishlisted":"♡ Wishlist")+'</button>'
+    +     '<button class="btn btn-coral" id="detailAdd">Add to Bag · '+inr(p.price*d.qty)+'</button>'
+    +   '</div>'
+    +   '<div class="pd-perks">'
+    +     '<div><b>🚚 Delivery</b>2–5 days · Free over ₹999</div>'
+    +     '<div><b>↩️ Returns</b>15-day doorstep pickup</div>'
+    +     '<div><b>💸 COD</b>Pay cash / UPI on delivery</div>'
+    +     '<div><b>✔ Quality check</b>Inspected before dispatch</div>'
+    +   '</div>'
+    + '</div></div>';
+  /* wire detail controls */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-size]"), function(btn){
+    btn.addEventListener("click", function(){ state.detail.size = btn.getAttribute("data-size"); renderDetail(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-detail-qty]"), function(btn){
+    btn.addEventListener("click", function(){
+      var next = state.detail.qty + parseInt(btn.getAttribute("data-detail-qty"),10);
+      state.detail.qty = Math.max(1, Math.min(5, next)); renderDetail();
+    });
+  });
+  $("detailWish").addEventListener("click", function(){ toggleWish(p.id); renderDetail(); });
+  $("detailAdd").addEventListener("click", function(){
+    if(!state.detail.size){
+      $("sizeError").classList.add("show");
+      toast("👆 Pick a <b>size</b> first");
+      return;
+    }
+    addToCart(p.id, state.detail.size, state.detail.qty);
+    closeProduct();
+    openCart();
+  });
+}
+function toggleWish(id){
+  if(state.wishlist[id]){ delete state.wishlist[id]; toast("Removed from wishlist"); }
+  else { state.wishlist[id] = true; toast("♥ Saved to <b>wishlist</b>"); }
+  renderGrid(); renderBadges();
+}
+
+/* ============ Cart ============ */
+function addToCart(id, size, qty){
+  qty = qty || 1;
+  var found = null;
+  state.cart.forEach(function(item){ if(item.id===id && item.size===size) found = item; });
+  if(found) found.qty = Math.min(5, found.qty + qty);
+  else state.cart.push({id:id, size:size, qty:qty});
+  renderCart(); renderBadges();
+  toast("🛍 Added to bag — <b>"+esc(byId(id).name)+"</b> ("+esc(size)+")");
+}
+function cartTotals(){
+  var subtotal = 0, mrpTotal = 0, count = 0;
+  state.cart.forEach(function(item){
+    var p = byId(item.id);
+    subtotal += p.price * item.qty;
+    mrpTotal += p.mrp * item.qty;
+    count += item.qty;
+  });
+  var shipping = subtotal===0 ? 0 : (subtotal >= FREE_SHIPPING_AT ? 0 : SHIPPING_FEE);
+  return { subtotal:subtotal, mrpTotal:mrpTotal, savings:mrpTotal-subtotal, shipping:shipping, total:subtotal+shipping, count:count };
+}
+function renderBadges(){
+  var t = cartTotals();
+  var cc = $("cartCount"); cc.textContent = t.count; cc.hidden = t.count===0;
+  var w = Object.keys(state.wishlist).length;
+  var wc = $("wishCount"); wc.textContent = w; wc.hidden = w===0;
+}
+function renderCart(){
+  var t = cartTotals();
+  $("drawerCount").textContent = t.count ? "("+t.count+" item"+(t.count>1?"s":"")+")" : "";
+  /* free-shipping progress */
+  if(t.subtotal === 0){
+    $("shipProgress").innerHTML = '<p>🚚 <b>FREE shipping</b> on orders over '+inr(FREE_SHIPPING_AT)+'</p>'
+      + '<div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>';
+  } else if(t.subtotal >= FREE_SHIPPING_AT){
+    $("shipProgress").innerHTML = '<p>🎉 You unlocked <b>FREE shipping!</b></p>'
+      + '<div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>';
+  } else {
+    var away = FREE_SHIPPING_AT - t.subtotal;
+    var pct = Math.round(t.subtotal / FREE_SHIPPING_AT * 100);
+    $("shipProgress").innerHTML = '<p>Add <b>'+inr(away)+' more</b> for FREE shipping</p>'
+      + '<div class="progress-track"><div class="progress-fill" style="width:'+pct+'%"></div></div>';
+  }
+  /* items */
+  if(!state.cart.length){
+    $("cartItems").innerHTML = '<div class="cart-empty"><div class="big">🛍</div><b>Your bag is empty</b>'
+      + 'Beautiful things are waiting in the edit.<br><br><button class="btn btn-coral" id="emptyShop">Start shopping</button></div>';
+    $("cartFoot").innerHTML = "";
+    $("emptyShop").addEventListener("click", function(){ closeCart(); document.querySelector("#shop").scrollIntoView({behavior:"smooth"}); });
+    return;
+  }
+  $("cartItems").innerHTML = state.cart.map(function(item, idx){
+    var p = byId(item.id);
+    return '<div class="cart-item">'
+      + '<div class="cart-thumb" style="background:'+p.grad+'">'+ICONS[p.icon]+'</div>'
+      + '<div class="cart-info"><b>'+esc(p.name)+'</b>'
+      +   '<small>Size '+esc(item.size)+' · '+p.cat+'</small>'
+      +   '<div class="qty-row"><span class="qty-ctrl">'
+      +     '<button data-qty="'+idx+':-1" aria-label="Decrease quantity">−</button><span>'+item.qty+'</span>'
+      +     '<button data-qty="'+idx+':1" aria-label="Increase quantity">+</button></span>'
+      +   '<button class="remove-btn" data-remove="'+idx+'">Remove</button></div>'
+      + '</div>'
+      + '<div class="cart-line-price">'+inr(p.price*item.qty)+'<br><small style="color:#B3A08D;text-decoration:line-through;font-weight:400">'+inr(p.mrp*item.qty)+'</small></div>'
+      + '</div>';
+  }).join("");
+  $("cartFoot").innerHTML =
+      '<div class="totals">'
+    +   '<div><span>Subtotal</span><span>'+inr(t.subtotal)+'</span></div>'
+    +   '<div><span>You save vs MRP</span><span class="free">− '+inr(t.savings)+'</span></div>'
+    +   '<div><span>Shipping</span><span>'+(t.shipping===0?'<span class="free">FREE</span>':inr(t.shipping))+'</span></div>'
+    +   '<div class="grand"><span>Total</span><span>'+inr(t.total)+'</span></div>'
+    + '</div>'
+    + '<button class="btn btn-coral" id="checkoutBtn">Checkout securely →</button>'
+    + '<small>UPI · Cards · NetBanking · COD &nbsp;|&nbsp; Concept checkout — no real payment</small>';
+  Array.prototype.forEach.call(document.querySelectorAll("[data-qty]"), function(btn){
+    btn.addEventListener("click", function(){
+      var parts = btn.getAttribute("data-qty").split(":");
+      var item = state.cart[parseInt(parts[0],10)];
+      item.qty += parseInt(parts[1],10);
+      if(item.qty < 1) state.cart.splice(parseInt(parts[0],10),1);
+      if(item.qty > 5) item.qty = 5;
+      renderCart(); renderBadges();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-remove]"), function(btn){
+    btn.addEventListener("click", function(){
+      var removed = state.cart.splice(parseInt(btn.getAttribute("data-remove"),10),1)[0];
+      renderCart(); renderBadges();
+      toast("Removed <b>"+esc(byId(removed.id).name)+"</b> from bag");
+    });
+  });
+  $("checkoutBtn").addEventListener("click", function(){ closeCart(); openCheckout(); });
+}
+function openCart(){
+  renderCart();
+  $("cartDrawer").classList.add("show");
+  $("cartDrawer").setAttribute("aria-hidden","false");
+  $("overlay").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+function closeCart(){
+  $("cartDrawer").classList.remove("show");
+  $("cartDrawer").setAttribute("aria-hidden","true");
+  $("overlay").classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+/* ============ Checkout: address -> payment -> placed ============ */
+function openCheckout(){
+  if(!state.cart.length){ toast("Your bag is empty"); return; }
+  state.checkoutStep = 1;
+  renderCheckout();
+  $("checkoutModal").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+function closeCheckout(){
+  $("checkoutModal").classList.remove("show");
+  document.body.style.overflow = "";
+}
+function stepsHtml(current){
+  var labels = ["Address","Payment","Placed"];
+  var html = '<div class="steps">';
+  labels.forEach(function(label, i){
+    var n = i+1;
+    var cls = n<current ? "done" : (n===current ? "active" : "");
+    html += '<span class="step '+cls+'"><span class="num">'+(n<current?"✓":n)+'</span>'+label+'</span>';
+    if(n<3) html += '<span class="step-line'+(n<current?" done":"")+'"></span>';
+  });
+  return html + '</div>';
+}
+function summaryHtml(){
+  var t = cartTotals();
+  var lines = state.cart.map(function(item){
+    var p = byId(item.id);
+    return '<div><span>'+esc(p.name)+' <small style="color:var(--muted)">('+esc(item.size)+' × '+item.qty+')</small></span><span>'+inr(p.price*item.qty)+'</span></div>';
+  }).join("");
+  return '<div class="summary-box"><div class="totals">'+lines
+    + '<div><span>Shipping</span><span>'+(t.shipping===0?'<span class="free">FREE</span>':inr(t.shipping))+'</span></div>'
+    + '<div class="grand"><span>To pay</span><span>'+inr(t.total)+'</span></div>'
+    + '</div></div>';
+}
+function renderCheckout(){
+  var body = $("checkoutBody");
+  var t = cartTotals();
+  if(state.checkoutStep === 1){
+    var a = state.address;
+    body.innerHTML = '<h3>Checkout</h3>' + stepsHtml(1)
+      + '<form id="addressForm" novalidate><div class="form-grid two">'
+      +   '<div class="field"><label for="fName">Full name *</label><input id="fName" autocomplete="name" placeholder="e.g. Priya Sharma" value="'+esc(a.name||"")+'"></div>'
+      +   '<div class="field"><label for="fPhone">Mobile (10-digit) *</label><input id="fPhone" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="98765 43210" value="'+esc(a.phone||"")+'"></div>'
+      +   '<div class="field"><label for="fPin">PIN code *</label><input id="fPin" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="110001" value="'+esc(a.pin||"")+'"></div>'
+      +   '<div class="field"><label for="fCity">City *</label><input id="fCity" autocomplete="address-level2" placeholder="e.g. Jaipur" value="'+esc(a.city||"")+'"></div>'
+      + '</div><div class="form-grid" style="margin-top:14px">'
+      +   '<div class="field"><label for="fAddr">Full address *</label><textarea id="fAddr" rows="2" autocomplete="street-address" placeholder="House no., street, landmark…">'+esc(a.addr||"")+'</textarea></div>'
+      + '</div>'
+      + '<p class="error-text" id="addrError"></p>'
+      + summaryHtml()
+      + '<div class="checkout-actions"><button type="button" class="btn btn-ghost" id="backToBag">← Bag</button>'
+      + '<button type="submit" class="btn btn-coral">Continue to payment →</button></div></form>';
+    $("backToBag").addEventListener("click", function(){ closeCheckout(); openCart(); });
+    $("addressForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var vals = { name:$("fName").value.trim(), phone:$("fPhone").value.replace(/\D/g,""),
+                   pin:$("fPin").value.replace(/\D/g,""), city:$("fCity").value.trim(), addr:$("fAddr").value.trim() };
+      var problems = [];
+      [["fName", vals.name.length>=3, "your full name"],
+       ["fPhone", /^[6-9]\d{9}$/.test(vals.phone), "a valid 10-digit mobile number"],
+       ["fPin", /^\d{6}$/.test(vals.pin), "a 6-digit PIN code"],
+       ["fCity", vals.city.length>=2, "your city"],
+       ["fAddr", vals.addr.length>=10, "your full address"]].forEach(function(rule){
+        $(rule[0]).classList.toggle("invalid", !rule[1]);
+        if(!rule[1]) problems.push(rule[2]);
+      });
+      if(problems.length){
+        var err = $("addrError");
+        err.textContent = "Please add " + problems.join(", ") + ".";
+        err.classList.add("show");
+        return;
+      }
+      state.address = vals;
+      state.checkoutStep = 2;
+      renderCheckout();
+    });
+  }
+  else if(state.checkoutStep === 2){
+    var methods = [
+      {id:"upi",  title:"UPI", sub:"GPay / PhonePe / Paytm — instant & free", icon:"⚡"},
+      {id:"card", title:"Credit / Debit Card", sub:"Visa · Mastercard · RuPay", icon:"💳"},
+      {id:"cod",  title:"Cash on Delivery", sub:"Pay cash or UPI when your order arrives", icon:"💸"}
+    ];
+    body.innerHTML = '<h3>Payment</h3>' + stepsHtml(2)
+      + '<p style="color:var(--muted);margin-bottom:16px">Delivering to <b style="color:var(--charcoal)">'+esc(state.address.name)+'</b>, '+esc(state.address.city)+' — '+esc(state.address.pin)+'</p>'
+      + methods.map(function(m){
+          return '<button type="button" class="pay-option'+(state.payMethod===m.id?" active":"")+'" data-pay="'+m.id+'" aria-pressed="'+(state.payMethod===m.id)+'">'
+            + '<span class="radio"></span><span style="font-size:1.3rem">'+m.icon+'</span>'
+            + '<span><b>'+m.title+'</b><small>'+m.sub+'</small></span></button>';
+        }).join("")
+      + '<div id="payFields"></div>'
+      + '<p class="error-text" id="payError"></p>'
+      + summaryHtml()
+      + '<div class="checkout-actions"><button class="btn btn-ghost" id="backToAddress">← Address</button>'
+      + '<button class="btn btn-coral" id="placeOrder">'+(state.payMethod==="cod" ? "Place order · "+inr(t.total) : "Pay "+inr(t.total)+" →")+'</button></div>'
+      + '<small style="display:block;text-align:center;color:var(--muted);margin-top:12px">🔒 Concept checkout — no real payment is processed or stored.</small>';
+    renderPayFields();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pay]"), function(btn){
+      btn.addEventListener("click", function(){ state.payMethod = btn.getAttribute("data-pay"); renderCheckout(); });
+    });
+    $("backToAddress").addEventListener("click", function(){ state.checkoutStep = 1; renderCheckout(); });
+    $("placeOrder").addEventListener("click", placeOrder);
+  }
+  else if(state.checkoutStep === 3){
+    var o = state.lastOrder;
+    body.innerHTML = '<h3 style="text-align:center">Order placed</h3>' + stepsHtml(3)
+      + '<div class="success"><div class="success-ring">✓</div>'
+      + '<h4>Dhanyavaad, '+esc(o.name.split(" ")[0])+'! 🎉</h4>'
+      + '<div class="order-chip">Order '+esc(o.id)+' · '+inr(o.total)+'</div>'
+      + '<p>'+o.count+' item'+(o.count>1?"s":"")+' heading to <b>'+esc(o.city)+' — '+esc(o.pin)+'</b>. '
+      + (o.method==="cod" ? 'Keep <b>'+inr(o.total)+'</b> ready — pay cash or UPI at your door.' : 'Payment confirmed via <b>'+esc(o.methodLabel)+'</b>.')
+      + '<br>Estimated delivery: <b>'+esc(o.eta)+'</b> · Tracking SMS to +91 '+esc(o.phone)+'</p>'
+      + '<div class="checkout-actions"><button class="btn btn-coral" id="continueShopping">Continue shopping</button></div>'
+      + '<small style="color:var(--muted)">This was a concept checkout — no real order was placed.</small>'
+      + '</div>';
+    $("continueShopping").addEventListener("click", function(){
+      closeCheckout();
+      document.querySelector("#shop").scrollIntoView({behavior:"smooth"});
+    });
+  }
+}
+function renderPayFields(){
+  var box = $("payFields"); if(!box) return;
+  if(state.payMethod === "upi"){
+    box.innerHTML = '<div class="field" style="margin:6px 0 4px"><label for="upiId">Your UPI ID</label>'
+      + '<input id="upiId" placeholder="yourname@okhdfcbank" autocomplete="off"></div>';
+  } else if(state.payMethod === "card"){
+    box.innerHTML = '<div class="form-grid two" style="margin:6px 0 4px">'
+      + '<div class="field"><label for="cardNum">Card number</label><input id="cardNum" inputmode="numeric" maxlength="19" placeholder="4242 4242 4242 4242"></div>'
+      + '<div class="field"><label for="cardExp">Expiry (MM/YY)</label><input id="cardExp" maxlength="5" placeholder="12/28"></div>'
+      + '</div>';
+    $("cardNum").addEventListener("input", function(e){
+      var v = e.target.value.replace(/\D/g,"").slice(0,16);
+      e.target.value = v.replace(/(\d{4})(?=\d)/g,"$1 ");
+    });
+  } else {
+    box.innerHTML = '<p style="background:var(--amber-soft);border:1px solid #F3D48A;border-radius:13px;padding:13px 15px;font-size:.92rem;margin:6px 0 4px">💡 Tip: UPI at delivery is faster than cash — our delivery partner carries a QR code.</p>';
+  }
+}
+function placeOrder(){
+  var err = $("payError");
+  err.classList.remove("show");
+  if(state.payMethod === "upi"){
+    var upi = ($("upiId") ? $("upiId").value.trim() : "");
+    if(!/^[\w.\-]{2,}@[a-zA-Z]{2,}/.test(upi)){
+      err.textContent = "Please enter a valid UPI ID, e.g. yourname@okhdfcbank.";
+      err.classList.add("show"); if($("upiId")) $("upiId").classList.add("invalid");
+      return;
+    }
+  }
+  if(state.payMethod === "card"){
+    var num = $("cardNum").value.replace(/\D/g,"");
+    var exp = $("cardExp").value.trim();
+    if(num.length < 15 || !/^(0[1-9]|1[0-2])\/\d{2}$/.test(exp)){
+      err.textContent = "Please check the card number (15–16 digits) and expiry (MM/YY).";
+      err.classList.add("show");
+      return;
+    }
+  }
+  var btn = $("placeOrder");
+  btn.disabled = true;
+  btn.textContent = state.payMethod==="cod" ? "Placing order…" : "Processing payment…";
+  setTimeout(function(){
+    var t = cartTotals();
+    var eta = new Date(Date.now() + 4*24*60*60*1000);
+    state.lastOrder = {
+      id: "KB" + Math.floor(100000 + Math.random()*900000),
+      total: t.total, count: t.count,
+      name: state.address.name, city: state.address.city, pin: state.address.pin, phone: state.address.phone,
+      method: state.payMethod,
+      methodLabel: state.payMethod==="upi" ? "UPI" : (state.payMethod==="card" ? "Card" : "Cash on Delivery"),
+      eta: eta.toLocaleDateString("en-IN", {weekday:"short", day:"numeric", month:"short"})
+    };
+    state.cart = [];
+    renderBadges(); renderCart();
+    state.checkoutStep = 3;
+    renderCheckout();
+  }, 900);
+}
+
+/* ============ Global events ============ */
+function setCategory(cat){
+  state.category = cat;
+  renderGrid();
+}
+document.addEventListener("click", function(e){
+  var pill = e.target.closest("[data-cat]");
+  if(pill){ setCategory(pill.getAttribute("data-cat")); return; }
+  var nav = e.target.closest("[data-nav-cat]");
+  if(nav){
+    e.preventDefault();
+    setCategory(nav.getAttribute("data-nav-cat"));
+    document.querySelector("#shop").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+  var wish = e.target.closest("[data-wish]");
+  if(wish){ e.stopPropagation(); toggleWish(parseInt(wish.getAttribute("data-wish"),10)); return; }
+  var quick = e.target.closest("[data-quick-add]");
+  if(quick){
+    var p = byId(parseInt(quick.getAttribute("data-quick-add"),10));
+    if(p.sizes.length === 1){ addToCart(p.id, p.sizes[0], 1); openCart(); }
+    else { openProduct(p.id); toast("Choose your <b>size</b> to add it to the bag"); }
+    return;
+  }
+  var open = e.target.closest("[data-open]");
+  if(open && !e.target.closest("[data-wish]")){ openProduct(parseInt(open.getAttribute("data-open"),10)); return; }
+  if(e.target.closest("[data-close-product]")){ closeProduct(); return; }
+  if(e.target.closest("[data-close-checkout]")){ closeCheckout(); return; }
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape"){ closeProduct(); closeCheckout(); closeCart(); }
+  if(e.key === "Enter" && e.target.matches && e.target.matches("[data-open]")){
+    openProduct(parseInt(e.target.getAttribute("data-open"),10));
+  }
+});
+$("searchInput").addEventListener("input", function(e){ state.query = e.target.value; renderGrid(); });
+$("sortSelect").addEventListener("change", function(e){ state.sort = e.target.value; renderGrid(); });
+$("cartBtn").addEventListener("click", openCart);
+$("closeCart").addEventListener("click", closeCart);
+$("overlay").addEventListener("click", closeCart);
+$("wishBtn").addEventListener("click", function(){
+  var ids = Object.keys(state.wishlist);
+  if(!ids.length){ toast("♡ Your wishlist is empty — tap a heart to save a style"); return; }
+  toast("♥ "+ids.length+" saved: <b>"+ids.map(function(id){return esc(byId(parseInt(id,10)).name);}).join(", ")+"</b>");
+});
+
+/* ============ Init ============ */
+renderGrid();
+renderCart();
+renderBadges();
+</script>
+</body>
+</html>
